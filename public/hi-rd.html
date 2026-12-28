@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="hi"><head><link rel="alternate" hreflang="en" href="rd.html"><link rel="alternate" hreflang="hi" href="hi-rd.html"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>आवर्ती जमा कैलकुलेटर | Paisa Paudha</title>
+<meta name="description" content="अपनी राशि भरकर आवर्ती जमा की गणना करें।">
+<meta property="og:title" content="Paisa Paudha | निवेश, बचत और ऋण कैलकुलेटर">
+
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#2f6f55">
+<style id="layout-fallback">:root{--bg:#f5f8f6;--card:white;--ink:#142e2b;--mute:#536967;--line:#dce6e1;--brand:#056753;--soft:#e8f5ef;--me:#087866;--gain:#ffc461}
+[data-theme=dark]{color-scheme:dark;--bg:#0e1919;--card:#182928;--ink:#f1fffa;--mute:#afc7c0;--brand:#82e2c2;--soft:#25403d;--line:#37504b;--me:#48bb9f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1080px,92%);margin:auto}
+header,header b,header span,nav,.hero,.split,.field label,.box,.key,.actions,.steps,.row>div:first-child,#axis,.ftop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{min-height:76px;border-bottom:1px solid var(--line)}
+header b{font-size:21px;letter-spacing:-.8px}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,summary{cursor:pointer;font-weight:600}
+button{border:0;border-radius:9px;background:transparent;font-size:14px;padding:10px 14px;color:var(--brand)}
+button:hover,nav [aria-pressed=true],#save,.box{background:var(--soft)}
+button:hover{box-shadow:inset 0 0 0 1px var(--brand)}
+nav button{color:var(--mute)}
+nav [aria-pressed=true]{color:var(--brand)}
+#theme{font-size:23px;line-height:1}
+#saved,.chips [aria-pressed=true]{background:#076955;color:white}
+.hero{padding:19px 0}
+.art{width:212px;margin-right:4%}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,3.5vw,42px);letter-spacing:-1.7px;line-height:1.2}
+h2{font-size:20px;letter-spacing:-.6px}
+p,.mute,footer,#pick,#axis{color:var(--mute);font-size:13px}
+#intro{font-size:16px;margin-top:6px}
+.grid{display:grid;grid-template-columns: .87fr 1.13fr;gap:22px;align-items:start}
+.grid>*,.key span{min-width:0}
+.card,dialog,.steps button{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 5px 14px #123d3206;color:var(--ink)}
+dialog::backdrop{background:#061f1e66}
+.chips{display:flex;padding:5px;border-radius:12px;background:var(--bg);margin:18px 0}
+.chips button,.actions button,.steps button{flex:1}
+label{display:block;font-weight:600;margin:21px 0 8px}
+input,select{background:var(--bg);border:1px solid var(--line);width:100%;padding:10px;border-radius:8px}
+.box{border-radius:8px;padding:8px 11px;color:var(--brand);gap:4px}
+.box input{appearance:textfield;background:none;border:none;text-align:right;width:58px;padding:0;font-size:17px}
+#p{width:106px}
+#pRange{margin-bottom:0}
+input::-webkit-inner-spin-button{appearance:none}
+input[type=range]{appearance:none;display:block;height:6px;margin:18px 0 30px;border:none;padding:0;cursor:pointer;background:linear-gradient(to right,var(--me) var(--fill),var(--line) var(--fill))}
+input::-webkit-slider-thumb{appearance:none;border-radius:50%;width:19px;height:19px;background:var(--me);border:3px solid white;box-shadow:0 1px 5px #11393350}
+details{border-top:1px solid var(--line);padding:15px 0 0;margin-top:16px}
+summary{color:var(--brand);font-size:14px}
+.big{font-size:clamp(32px,4vw,46px);letter-spacing:-1.8px;color:var(--brand);font-weight:bold;overflow-wrap:anywhere;line-height:1.25}
+#plan{border-top:4px solid var(--me);padding-top:19px}
+.key{justify-content:start;gap:14%;margin:20px 0 14px;color:var(--mute);font-size:13px}
+.key b{display:block;color:var(--ink);font-size:19px;overflow-wrap:anywhere}
+i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.me{background:var(--me)}.gain{background:var(--gain)}
+#chart{display:flex;gap:2%;height:150px;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 25%)}
+#chart div{flex:1;display:flex;flex-direction:column-reverse;cursor:pointer;max-width:50px}
+#chart div:hover{opacity:.75}
+#chart span:last-child{border-radius:5px 5px 0 0}
+#axis,#pick{font-size:12px;margin-top:4px}
+.actions,.steps,.card p,details p,.ftop{margin-top:14px}
+.actions button{border:1px solid var(--line);padding:9px 3px}
+.sec,footer{margin:36px 0}
+.steps button{font-size:15px;text-align:left;padding:20px;color:var(--brand)}
+.x{overflow:auto}table{width:100%;text-align:right}td,th{padding:6px}
+.bar{display:flex;height:12px;border-radius:5px;overflow:hidden;margin:6px 0 19px}
+.row,#co,#need,#tools .big{margin-top:16px}
+#tools{max-width:680px;margin:auto}
+#error{color:#da5032}
+@media(max-width:850px){
+header{flex-wrap:wrap;padding:12px 0}nav{order:3;width:100%;gap:0}nav button{padding:10px 6px}
+.grid{grid-template-columns:100%}.art{width:25%;margin:0}.steps{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+.art{display:none}header b{font-size:17px;gap:5px}header span{gap:2px}#theme,#saved{padding:9px}#install{position:absolute;top:calc(100% + 10px);right:0;background:var(--card)}header{position:relative}
+.card{padding:18px}.key{gap:8%}.key b{font-size:16px}#intro{font-size:14px}.steps button{padding:14px}.actions button,nav button{font-size:13px}.box input{width:42px}#p{width:82px}.field label{font-size:14px}
+}
+@media print{header,button,.sec,footer,.art,#pick,input[type=range],summary{display:none!important}.grid{display:block}.card{break-inside:avoid}*{print-color-adjust:exact}body{background:white}#adv::details-content{content-visibility:visible}.chips button[aria-pressed=true]{display:block}}
+#quick{display:flex;gap:6px;margin-top:19px}#quick button{flex:1;border:1px solid var(--line);font-size:13px;padding:7px 1px}#quick button:before{content:'₹'}#p{order:1}.box:has(#p){justify-content:space-between}
+@media print{#quick{display:none}}
+a{color:var(--brand);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:14px}
+.directory a{padding:17px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+.directory a:hover{border-color:var(--brand)}
+#results div{padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+#results b{display:block;font-size:21px;color:var(--ink);overflow-wrap:anywhere}
+#results div:first-child b{font-size:36px;color:var(--brand)}
+#inputs label:first-child{margin-top:0}#inputs input{margin-top:6px}
+.flow{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:end;border-bottom:1px solid var(--line);padding:10px 0}
+.flow label{min-width:0;margin:0}.flow button{padding:10px 3px}
+#inputs button,#history{margin-top:14px}#history button{overflow-wrap:anywhere}
+progress{width:100%;accent-color:var(--me)}
+@media(max-width:960px){header{flex-wrap:wrap}header span{flex-wrap:wrap}}
+@media(max-width:560px){.flow{grid-template-columns:1fr 1fr}.flow button{grid-column:2}header span{gap:2px}header b{font-size:16px}nav button{padding:8px 4px}header #install{position:static}.wrap{width:94%}}
+@media print{.directory{display:none}body[data-tool] input{display:block}}
+.jump{display:inline-block;margin-top:8px;font-size:14px}#directory{scroll-margin-top:60px}#history .split{flex-wrap:wrap}#results{overflow-wrap:anywhere}
+
+/* Responsive refinements for both languages */
+@media screen {
+  .grid {grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr)}
+  .key span,.row b,#list button,#projection {overflow-wrap:anywhere}
+  .box {flex-shrink:0}
+  #list .split,.row>div:first-child {flex-wrap:wrap}
+  dialog {max-width:min(94vw,640px);max-height:88dvh;overflow:auto}
+  .flow {grid-template-columns:minmax(144px,1fr) minmax(92px,1fr) auto}
+}
+@media screen and (max-width:1050px){
+  header:has(nav) {flex-wrap:wrap;padding:10px 0;gap:6px}
+  nav {order:3;width:100%;gap:2px}
+  nav button {flex:1 1 auto;min-height:42px}
+  .card {padding:20px}
+  .grid {gap:16px}
+}
+@media screen and (max-width:850px){
+  .grid {grid-template-columns:minmax(0,1fr)}
+  .hero {padding:15px 0}
+  input,select {font-size:16px}
+  input[type=range] {height:34px;margin:3px 0 8px;background-size:100% 6px;background-position:center;background-repeat:no-repeat}
+  input[type=range]::-webkit-slider-thumb {height:22px;width:22px}
+  #quick {margin-top:5px}
+  #quick button,.actions button,.chips button,#inputs button,#saved,#theme,#save {min-height:42px}
+  .field label {margin:14px 0 0}
+  .split {flex-wrap:wrap}
+  .directory {gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .directory a {padding:13px;overflow-wrap:anywhere}
+  #chart {gap:1%}
+}
+@media screen and (max-width:560px){
+  .card,dialog {padding:15px;border-radius:16px}
+  header span {gap:4px}
+  header span a {padding:9px 2px}
+  .hero h1 {letter-spacing:-1px}
+  .actions {gap:5px}
+  .flow {grid-template-columns:minmax(144px,1.2fr) minmax(0,1fr)}
+  .flow button {grid-column:2;justify-self:end}
+  .flow input {padding:8px 4px}
+  .big,#results div:first-child b {font-size:clamp(27px,8vw,34px)}
+  .sec,footer {margin:24px 0}
+  #plan .split {gap:6px}
+  #save {padding:8px}
+  #projection {flex:1;min-width:120px}
+  .key {gap:10px;align-items:flex-start}
+  .key span {flex:1}
+}
+@media screen and (max-width:389px){
+  header:has(nav) span {width:100%;justify-content:flex-end}
+  header span a {margin-right:auto}
+  .directory a {font-size:14px;padding:11px}
+  #quick {gap:3px}
+  #quick button {font-size:12px}
+  .box {padding:8px}
+}
+</style><link rel="stylesheet" href="style.css"><style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</style></head><body><div class="wrap">
+<header><b><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#086853"/><path fill="#d4f591" d="M17 21Q6 21 6 11Q17 11 17 21M18 17Q18 5 30 6Q29 18 18 17"/><path d="M18 28Q16 18 24 12" stroke="#d4f591" stroke-width="2" fill="none"/></svg>Paisa Paudha</b>
+<nav><button data-v="plan">Invest</button><button data-v="goal">Goals</button><button data-v="compare">Compare</button><button data-v="tools">Calculators</button></nav>
+<span><a href="rd.html">English</a><button id="install" hidden>Install app</button><button id="theme"></button><button id="saved">Saved plans</button></span></header>
+<dialog id="library"><button style="float:right" onclick="this.parentNode.close()">Close</button><h2>Saved plans</h2><p>Stored only in this browser on this device.</p><div id="list"></div></dialog>
+<div class="hero"><div><h1 id="headline">आवर्ती जमा कैलकुलेटर</h1><p id="intro">अपनी राशि भरकर आवर्ती जमा की गणना करें।</p></div>
+<svg class="art" viewBox="0 0 240 110" aria-hidden="true"><ellipse cx="118" cy="99" rx="111" ry="6" fill="#cde4db"/>
+<path fill="#d4ebdd" d="M20 95Q-8 42 52 52T130 23T220 95Z"/>
+<path fill="#198769" d="M110 70Q63 71 60 32Q103 30 110 70M110 55Q111 9 164 9Q158 54 110 55"/>
+<path d="M110 87Q104 48 145 24M110 76Q98 53 74 43" fill="none" stroke="#074f40" stroke-width="3"/>
+<g fill="#ffc45a" stroke="#bc7418" stroke-width="1.4"><rect x="79" y="88" width="62" height="10" rx="5"/><rect x="75" y="79" width="62" height="10" rx="5"/><rect x="81" y="70" width="62" height="10" rx="5"/><circle cx="165" cy="75" r="24"/><circle cx="165" cy="75" r="19" fill="#ffdb83"/></g><text x="157" y="84" font-size="25" fill="#935317">₹</text><path fill="#eba532" d="M43 30l3 9 8 3-8 3-3 9-3-9-8-3 8-3zM190 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg></div>
+
+<main class="grid" id="main" hidden>
+<div class="card"><div class="split"><h2>Plan details</h2><button id="reset">↺ Reset</button></div>
+<div id="inPlan">
+<div class="chips"><button id="sip" aria-pressed="true">Monthly SIP</button><button id="lump" aria-pressed="false">Lump sum</button></div>
+<div class="field"><label>Investment amount<span class="box"><input type="number" id="p" value="5000" min="0">₹</span></label><input aria-label="Investment amount slider" type="range" id="pRange" min="0" max="100000" step="500"><span id="ph" hidden></span></div>
+<div id="quick"><button>1000</button><button>5000</button><button>10000</button><button>25000</button></div>
+</div>
+<label id="inGoal">Money you want (₹)<input type="number" id="t" value="1000000" min="0"><span class="words" id="th"></span></label>
+<div class="field"><label>Time horizon<span class="box"><input type="number" id="y" min="1" max="40" step="1" value="10">yr</span></label><input aria-label="Time horizon slider" type="range" id="yRange" min="1" max="40" step="1"><span id="yh" hidden></span></div>
+<div class="field"><label>Expected annual return<span class="box"><input type="number" id="r" min="0" max="20" step="0.5" value="12">%</span></label><input aria-label="Expected annual return slider" type="range" id="rRange" min="0" max="20" step="0.5"><span id="rh" hidden></span></div>
+<details id="adv"><summary>Annual increase &amp; inflation</summary><label>Raise monthly amount every year (%)<input type="number" id="st" value="0" min="0" max="50"></label><label>Annual inflation (%)<input type="number" id="inf" value="6" min="0" max="30"></label></details><div id="error" role="alert"></div>
+</div>
+<div>
+<div class="card" id="plan"><div class="split"><strong id="projection"></strong><button id="save">＋ Save plan</button></div><div class="big" id="total" aria-live="polite"></div><span hidden id="tw"></span><div class="mute" id="real"></div>
+
+<div class="key"><span><i class="me"></i>Invested amount <b id="put"></b></span><span><i class="gain"></i>Estimated gains <b id="got"></b></span></div>
+<div id="chart"></div><div id="axis"></div><div class="mute" id="pick">Tap a bar to see that year.</div>
+<details><summary>Year-by-year table</summary><div class="x"><table><thead><tr><th>Year</th><th>Put in</th><th>Value</th></tr></thead><tbody id="rows"></tbody></table></div></details><p class="mute">Illustrative returns only. Actual results may vary. Taxes and fees excluded.</p><div class="actions"><button id="share">Share</button><button id="csv">Export CSV</button><button onclick="window.print()">Print / PDF</button></div></div>
+<div class="card" id="goal"><div class="mute">Invest every month</div><div class="big" id="need"></div><p id="needText"></p><a href="hi-goals.html">लक्ष्य की प्रगति ↗</a></div>
+<div class="card" id="compare"><h2>Return scenarios</h2><div id="cmp"></div>
+<p class="mute">Each scenario uses the same deposits and timing. The alternatives vary your annual rate by two percentage points, with a floor of zero.</p>
+<h2 style="margin-top:20px">Starting 5 years later</h2><div id="late"></div></div>
+</div></main>
+
+<div class="card" id="tools"><a href="#directory">नए साधन देखें ↓</a><label>Choose a calculator<select id="cs"></select></label><div id="cf"></div><div class="big" aria-live="polite" id="co"></div><div class="mute" id="cn"></div><p>दरें उदाहरण हैं। निवेश के लिए मौजूदा नियम और दरें जाँचें।</p></div>
+<section class="sec"><h2>योजना के साधन</h2><div id="directory" class="directory"><a href="hi-xirr.html">XIRR कैलकुलेटर ↗</a><a href="hi-fire.html">जल्दी सेवानिवृत्ति ↗</a><a href="hi-nps.html">NPS पेंशन कैलकुलेटर ↗</a><a href="hi-epf.html">EPF कैलकुलेटर ↗</a><a href="hi-income-tax.html">आयकर कैलकुलेटर ↗</a><a href="hi-loan-prepayment.html">ऋण पूर्व भुगतान ↗</a><a href="hi-goals.html">लक्ष्य की प्रगति ↗</a></div></section><section class="sec"><h2>More calculators</h2><div class="directory"><a href="hi-inflation.html">महँगाई</a><a href="hi-roi.html">निवेश पर रिटर्न</a><a href="hi-emi.html">मासिक किस्त</a><a href="hi-fd.html">सावधि जमा</a><a href="hi-rd.html">आवर्ती जमा</a><a href="hi-swp.html">मासिक निकासी</a><a href="hi-ppf.html">PPF</a><a href="hi-sukanya.html">सुकन्या समृद्धि</a><a href="hi-gst.html">GST</a><a href="hi-cagr.html">वार्षिक रिटर्न</a><a href="hi-emergency-fund.html">आपात निधि</a><a href="hi-compound-interest.html">चक्रवृद्धि ब्याज</a><a href="hi-stock-average.html">शेयर का औसत भाव</a></div><div hidden class="steps">
+<button onclick="cs.selectedIndex=2;form();show('tools');scrollTo(0,0)">Loan EMI ↗</button><button onclick="cs.selectedIndex=3;form();show('tools');scrollTo(0,0)">Fixed deposit ↗</button><button onclick="cs.selectedIndex=10;form();show('tools');scrollTo(0,0)">Emergency fund ↗</button><button onclick="cs.selectedIndex=11;form();show('tools');scrollTo(0,0)">Compound interest ↗</button></div></section>
+<section class="sec"><h2>Questions</h2><div class="faq">
+<details><summary>What is a SIP?</summary><p>A fixed amount put into a mutual fund at regular intervals, usually monthly.</p></details>
+<details><summary>SIP or one time?</summary><p>SIP suits regular income. One time suits money you already have. Neither guarantees a better result.</p></details>
+<details><summary>What return should I assume?</summary><p>No one knows future returns. Try 8%, 10% and 12%, and plan with a cautious one.</p></details>
+<details><summary>Can I stop a SIP?</summary><p>Usually yes. Some funds have a lock-in or exit charge, so check the terms.</p></details>
+</div></section>
+<footer>
+<div class="ftop"><div><strong>🌱 Paisa Paudha</strong><br><small>Free estimates to help you plan.</small></div><div id="links"></div></div>
+<div class="flegal">
+<details><summary>How we calculate</summary><p>SIP instalments are added at the start of each month and grow at the yearly rate ÷ 12. One-time amounts compound yearly. FD and RD use quarterly compounding with fractional quarters for monthly deposits. PPF and Sukanya assume opening-year deposits at the beginning of each contribution year and constant rates. SWP withdrawals occur before monthly growth.</p></details>
+<details><summary>Privacy</summary><p>Calculations run in your browser. Your numbers are not sent to us. Your saved plans and theme choice are saved on your device. A shared link contains your amount, duration, return, inflation and annual increase. The hosting provider may keep standard visit logs.</p></details>
+<details><summary>Disclaimer</summary><p>Estimates only, not investment advice. Returns are not guaranteed and you can lose money. Tax and fees are not included.</p></details>
+</div>
+<small>All rates are illustrative. Verify current terms before investing. Please don’t post personal or financial details in an issue.</small>
+</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),f=n=>'₹'+Math.round(n).toLocaleString('en-IN'),val=(id,max=1e12)=>Math.min(max,Math.max(0,+$(id).value||0));
+// Fill these in to show the links in the footer
+const EMAIL='',REPO=''; // e.g. 'name@example.com', 'https://github.com/user/repo'
+let mode='sip',view='plan',shown=0,raf;
+function count(to){$("total").textContent=f(to)}
+
+const lakh=n=>n>=1e7?`${+(n/1e7).toFixed(2)} crore`:n>=1e5?`${+(n/1e5).toFixed(2)} lakh`:'';
+function series(P,r,Y,st){let bal=0,inv=0;const a=[];for(let y=1;y<=Y;y++){
+ if(mode==='sip'){const A=P*(1+st)**(y-1);for(let m=0;m<12;m++){bal=(bal+A)*(1+r/1200);inv+=A}}else{inv=P;bal=P*(1+r/100)**y}
+ a.push({y,inv,bal})}return a}
+function bars(id,list){const top=Math.max(1,...list.map(x=>x.bal));$(id).innerHTML=list.map(x=>`<div class="row"><div><span>${x.n}</span><b>${f(x.bal)} <span style="color:var(--mute);font-weight:400">${lakh(x.bal)}</span></b></div><div class="bar" style="width:${x.bal/top*100}%"><span class="me" style="width:${x.bal?Math.min(100,x.inv/x.bal*100):0}%"></span><span class="gain" style="flex:1"></span></div></div>`).join('')}
+function draw(){
+for(const k of ['p','y','r']){
+ const a=$(k+'Range');if(k==='p')a.max=Math.max(mode==='sip'?100000:1000000,val(k));a.value=$(k).value;
+ a.style.setProperty('--fill',100*(a.value-a.min)/(a.max-a.min)+'%');
+ a.oninput=()=>{$(k).value=a.value;draw()}
+}
+$('projection').textContent='Projected value in '+$('y').value+ (+$('y').value===1?' year':' years');
+$('save').textContent='＋ Save plan';
+ $('st').parentElement.hidden=mode==='lump';
+ $('adv').querySelector('summary').textContent=mode==='sip'?'Annual increase & inflation':'Inflation';
+ const ids=view==='goal'?['t','y','r']:['p','y','r','inf',...(mode==='sip'?['st']:[])];
+ const invalid=ids.find(id=>!$(id).checkValidity());
+ $('main').lastElementChild.hidden=!!invalid;
+ $('error').textContent=invalid?'Check '+$(invalid).parentElement.closest('label').firstChild.textContent+' ('+$(invalid).min+' to '+$(invalid).max+').':'';
+ if(invalid||view==='tools')return;
+
+ const P=val('p'),r=val('r',20),Y=Math.max(1,Math.round(val('y',40))),st=mode==='sip'?val('st',50)/100:0,d=series(P,r,Y,st),e=d[Y-1];
+ $('total').title=f(e.bal);$('tw').textContent=lakh(e.bal);$('ph').textContent=lakh(val('p'));$('th').textContent=lakh(val('t'));count(e.bal);$('put').textContent=f(e.inv);$('got').textContent=f(e.bal-e.inv);
+ $('real').textContent=`Today’s value · ${f(e.bal/(1+val('inf',30)/100)**Y)} at ${val("inf",30)}% inflation`;
+ const c=$('chart');while(c.children.length>Y)c.lastChild.remove();while(c.children.length<Y)c.insertAdjacentHTML('beforeend','<div><span class="me"></span><span class="gain"></span></div>');
+ $('pick').textContent='Select a bar to inspect that year.';
+ $('axis').textContent='';
+ for(const y of new Set([1,Y])){const label=document.createElement('span');label.textContent='Year '+y;$('axis').append(label)}
+ $('csv').onclick=()=>{
+ const a=document.createElement('a');a.download='paisa-paudha.csv';
+ a.href=URL.createObjectURL(new Blob([['Year,Invested INR,Gain INR,Value INR,Today INR',...d.map(x=>[x.y,...[x.inv,x.bal-x.inv,x.bal,x.bal/(1+val('inf',30)/100)**x.y].map(v=>v.toFixed(2))].join(','))].join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ d.forEach((x,k)=>{const el=c.children[k],top=e.bal||1;el.tabIndex=0;el.setAttribute('role','button');el.onkeydown=ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();el.click()}};
+ el.dataset.t=el.title=`Year ${x.y}: put in ${f(x.inv)}, value ${f(x.bal)}`;el.setAttribute('aria-label',el.title);el.children[0].style.height=x.inv/top*100+'%';el.children[1].style.height=Math.max(0,x.bal-x.inv)/top*100+'%'});
+ $('rows').innerHTML=d.map(x=>`<tr><td>${x.y}</td><td>${f(x.inv)}</td><td>${f(x.bal)}</td></tr>`).join('');
+ const i=r/1200,n=Y*12,per=i?Math.expm1(n*Math.log1p(i))/i*(1+i):n,m=val('t')/per;
+ $('need').textContent=f(m);$('needText').innerHTML=`to reach <b>${f(val('t'))}</b> in ${Y} years at ${r}% a year. You would put in ${f(m*n)} in total.`;
+ if(view==='compare')bars('cmp',[Math.max(0,r-2),r,r+2].filter((v,i,a)=>a.indexOf(v)===i).map(v=>({n:(v===r?'Your plan · ':'')+v+'%',...series(P,v,Y,st).at(-1)})));
+ if(view!=='compare')return; if(Y>5){const l=series(P,r,Y-5,st)[Y-6];bars('late',[{n:'Start today',...e},{n:'Start later',...l}])}else $('late').innerHTML='<p class="mute">Choose more than 5 years to see this.</p>';
+}
+const emi=(p,r,n)=>{const i=r/1200;return !n?0:i?p*i/-Math.expm1(-n*Math.log1p(i)):p/n};
+const C={
+'Inflation — future cost':[['Cost today (₹)',100000],['Inflation %',6],['Years',10],(p,r,y)=>[f(p*(1+r/100)**y),'Estimated future cost']],
+'Investment return (ROI)':[['Invested (₹)',100000],['Value now (₹)',125000],(p,v)=>[((v/p-1)*100).toFixed(2)+'%', 'Net change '+f(v-p)]],
+'EMI (loan)':[['Loan (₹)',1000000],['Interest %',9],['Months',120],(p,r,n)=>[f(emi(p,r,n))+' a month',`Total interest ${f(n?emi(p,r,n)*n-p:0)}`]],
+'Fixed deposit':[['Deposit (₹)',100000],['Rate %',7],['Years',5],(p,r,y)=>[f(p*(1+r/400)**(4*y)),'Amount at maturity']],
+'Recurring deposit':[['Monthly (₹)',5000],['Rate %',6.7],['Months',60],(p,r,n)=>{let t=0;for(let k=1;k<=Math.min(n,600);k++)t+=p*(1+r/400)**(k/3);return [f(t),'Amount at maturity']}],
+'Monthly withdrawal (SWP)':[['Savings (₹)',1000000],['Withdraw monthly (₹)',8000],['Return %',8],['Years',10],(c,w,r,y)=>{let m=0;while(m<Math.min(y,60)*12&&c>=w){c=(c-w)*(1+r/1200);m++}return [f(c)+' left',`Withdrawals made: ${m}`]}],
+'PPF':[['Yearly deposit (₹)',150000],['Rate %',7.1],['Years (15 or more)',15],(p,r,y)=>{y=Math.min(50,Math.max(15,y));let b=0;for(let k=0;k<y;k++)b=(b+Math.min(p,150000))*(1+r/100);return [f(b),`After ${y} years`]}],
+'Sukanya Samriddhi':[['Yearly deposit (₹)',150000],['Rate %',8.2],(p,r)=>{let b=0;for(let k=0;k<21;k++)b=(b+(k<15?Math.min(p,150000):0))*(1+r/100);return [f(b),'After 21 years']}],
+'GST':[['Price before GST (₹)',1000],['GST %',18],(p,g)=>[f(p*(1+g/100)),`GST is ${f(p*g/100)}`]],
+'Yearly return (CAGR)':[['Invested (₹)',100000],['Value now (₹)',150000],['Years',3],(a,b,y)=>[a&&y?(((b/a)**(1/y)-1)*100).toFixed(2)+'%':'–','A year on average']],
+'Emergency fund':[['Monthly essentials (₹)',25000],['Months',6],['Already saved (₹)',50000],(m,n,a)=>[f(Math.max(0,m*n-a))+' remaining','Target '+f(m*n)]],
+'Compound interest':[['Principal (₹)',100000],['Annual rate %',8],['Years',5],(p,r,y)=>[f(p*(1+r/100)**y),'Annual compounding · interest '+f(p*((1+r/100)**y-1))]],
+'Stock average price':[['First quantity',10],['First price (₹)',100],['Second quantity',20],['Second price (₹)',115],(a,b,c,d)=>[a+c?'₹'+((a*b+c*d)/(a+c)).toFixed(2):'—','Weighted average before charges']]
+};
+const cs=$('cs');cs.innerHTML=Object.keys(C).map(k=>`<option value="${k}">${k}</option>`).join('');
+function run(){
+ const bad=[...$('cf').querySelectorAll('input')].find(i=>!i.checkValidity());
+ if(bad){$('co').textContent='—';$('cn').textContent=bad.parentElement.firstChild.textContent+' must be between '+bad.min+' and '+bad.max+(bad.step==='1'?' in whole numbers.':'.');return}
+ const [a,b]=C[cs.value].at(-1)(...[...$('cf').querySelectorAll('input')].map(x=>Math.max(0,+x.value||0)));$('co').textContent=a;$('cn').textContent=b}
+function form(){
+ $('cf').replaceChildren();
+ for(const [name,value] of C[cs.value].slice(0,-1)){
+ const label=document.createElement('label'),input=document.createElement('input');
+ const duration=/Years|Months/.test(name);
+ Object.assign(input,{type:'number',required:true,value,step:duration?'1':'any',min:name.includes('15 or more')?15:name.includes('Yearly deposit')?(cs.selectedIndex===6?500:250):duration||name.startsWith('Invested')?1:0,max:name.includes('Yearly deposit')?150000:duration?(name==='Months'?600:cs.value==='PPF'?50:60):name.includes('%')?100:1e12});
+ label.append(name,input);$('cf').append(label)}
+ run()}
+cs.onchange=()=>location.href='hi-'+["inflation", "roi", "emi", "fd", "rd", "swp", "ppf", "sukanya", "gst", "cagr", "emergency-fund", "compound-interest", "stock-average"][cs.selectedIndex]+'.html';$('cf').oninput=run;
+function show(v){view=v;
+ const [title,desc]={plan:['Investment calculator','See how your money could grow with a monthly SIP or a lump sum.'],goal:['What will it take to reach your goal?','Enter a future target to estimate a fixed monthly SIP.'],compare:['How much does timing matter?','Compare projected returns and the cost of waiting five years.'],tools:['Money calculators','Explore deposits, withdrawals, loans, returns and GST.']}[v];
+ $('headline').textContent=title;$('intro').textContent=desc;['plan','goal','compare'].forEach(id=>$(id).hidden=id!==v);$('main').hidden=v==='tools';$('tools').hidden=v!=='tools';
+ $('inPlan').hidden=v==='goal';$('inGoal').hidden=v!=='goal';$('adv').hidden=v==='goal';if(v==='goal'){mode='sip';$('sip').setAttribute('aria-pressed',true);$('lump').setAttribute('aria-pressed',false)}
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));draw()}
+document.querySelector('nav').onclick=e=>{if(e.target.dataset.v)location.href='hi-index.html#'+e.target.dataset.v};
+['sip','lump'].forEach(id=>$(id).onclick=()=>{mode=id;['sip','lump'].forEach(x=>$(x).setAttribute('aria-pressed',x===id));draw()});
+$('quick').onclick=e=>{if(e.target.tagName==='BUTTON'){$('p').value=e.target.textContent;draw()}};
+['p','y','r','t','st','inf'].forEach(id=>$(id).oninput=draw);
+$('chart').onclick=e=>{const b=e.target.closest('[data-t]');if(b)$('pick').textContent=b.dataset.t};
+const root=document.documentElement,tb=$('theme');
+function theme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'☼':'☾';tb.setAttribute('aria-label','Switch light or dark mode')}
+let s;try{s=localStorage.getItem('theme')}catch(e){}
+theme(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('theme',t)}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;e.preventDefault();const i=$(b.dataset.s);i.value=Math.min(+i.max,Math.max(+i.min,(+i.value||0)+ +b.dataset.d));draw()});
+document.addEventListener('wheel',()=>{const a=document.activeElement;if(a&&a.type==='number')a.blur()},{passive:true});
+$('share').onclick=async()=>{const url=new URL('hi-index.html',location.href).href+'#'+new URLSearchParams({mode,...Object.fromEntries(['p','y','r','st','inf'].map(k=>[k,$(k).value]))});
+ const text=`${mode==='sip'?f(val('p'))+' a month':f(val('p'))+' once'} could become ${$('total').title} in ${val('y',40)} years (estimate, not guaranteed).`;
+ try{if(navigator.share)await navigator.share(location.protocol==='file:'?{text}:{text,url});else{await navigator.clipboard.writeText(location.protocol==='file:'?text:text+' '+url);$('share').textContent='Copied ✓'}}catch(e){if(e.name!=='AbortError')$('share').textContent='Could not share'}
+ setTimeout(()=>$('share').textContent='Share',2500)};
+const h=location.hash.match(/^#p(\d+)-y(\d+)-r(\d+)-(sip|lump)$/);
+if(h){$('p').value=h[1];$('y').value=Math.min(40,Math.max(1,+h[2]));$('r').value=Math.min(20,h[3]/10);mode=h[4];['sip','lump'].forEach(x=>$(x).setAttribute('aria-pressed',x===mode))}
+const params=new URLSearchParams(location.hash.slice(1));
+if(['sip','lump'].includes(params.get('mode'))){for(const id of ['p','y','r','st','inf'])if(params.has(id))$(id).value=params.get(id);mode=params.get('mode');['sip','lump'].forEach(x=>$(x).setAttribute('aria-pressed',x===mode));$('adv').open=true}
+const links=[];
+if(EMAIL)links.push(`<a href="mailto:${EMAIL}?subject=SIP%20Paudha%20problem">Report a problem</a>`);
+if(REPO)links.push(`<a href="${REPO}/issues" target="_blank" rel="noopener">Report an issue</a>`,`<a href="${REPO}" target="_blank" rel="noopener">GitHub</a>`);
+$('links').innerHTML=links.join('');
+let ask;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$('install').hidden=true};
+for(const input of document.querySelectorAll('#main input')){input.required=true;if(!input.max)input.max=1e12;if(input.id!=='y')input.step='any'}
+const fields=['p','y','r','st','inf','t'];
+function restore(values,type){fields.forEach((k,i)=>$(k).value=values[i]);$(type).click()}
+$('reset').onclick=()=>restore(fields.map(k=>$(k).defaultValue),'sip');
+let plans=[];
+try{plans=JSON.parse(localStorage.getItem('pp-plans')||'[]')}catch{}
+function persist(next){try{localStorage.setItem('pp-plans',JSON.stringify(next));plans=next;return true}catch{alert('Browser storage unavailable.');return false}}
+$('save').onclick=()=>{if(persist([{values:fields.map(k=>$(k).value),mode,total:$('total').title},...plans]))$('save').textContent='Saved ✓'};
+$('saved').onclick=()=>{
+ $('list').textContent=plans.length?'':'Choose Save plan in the investment calculator to get started.';
+ plans.forEach((p,i)=>{
+ const row=document.createElement('div'),open=document.createElement('button'),del=document.createElement('button');
+ row.className='split';open.textContent=f(+p.values[0])+' '+(p.mode==='sip'?'monthly':'once')+' · '+p.values[1]+' yr · '+p.values[2]+'% → '+p.total;
+ open.onclick=()=>{show('plan');restore(p.values,p.mode);$('adv').open=true;$('library').close()};
+ del.textContent='Remove';del.onclick=()=>{if(persist(plans.filter((_,j)=>j!==i)))$('saved').click()};
+ row.append(open,del);$('list').append(row)
+ });$('library').showModal()
+};
+cs.selectedIndex=4;form();show('tools');$('headline').textContent="\u0906\u0935\u0930\u094d\u0924\u0940 \u091c\u092e\u093e \u0915\u0948\u0932\u0915\u0941\u0932\u0947\u091f\u0930";$('intro').textContent="\u0905\u092a\u0928\u0940 \u0930\u093e\u0936\u093f \u092d\u0930\u0915\u0930 \u0906\u0935\u0930\u094d\u0924\u0940 \u091c\u092e\u093e \u0915\u0940 \u0917\u0923\u0928\u093e \u0915\u0930\u0947\u0902\u0964";
+</script><script src="hindi.js"></script></body></html>

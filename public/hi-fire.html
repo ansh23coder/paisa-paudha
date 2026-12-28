@@ -1,0 +1,151 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>जल्दी सेवानिवृत्ति | Paisa Paudha</title><meta name="description" content="आर्थिक स्वतंत्रता के लिए आवश्यक बचत का अनुमान लगाएँ। महँगाई के बाद सालाना खर्च को निकासी दर से भाग दिया जाता है। महीने के अंत में निवेश और मासिक चक्रवृद्धि। निकासी दर केवल अनुमान है।"><link rel="alternate" hreflang="hi" href="hi-fire.html"><link rel="alternate" hreflang="en" href="fire.html"><style id="layout-fallback">:root{--bg:#f5f8f6;--card:white;--ink:#142e2b;--mute:#536967;--line:#dce6e1;--brand:#056753;--soft:#e8f5ef;--me:#087866;--gain:#ffc461}
+[data-theme=dark]{color-scheme:dark;--bg:#0e1919;--card:#182928;--ink:#f1fffa;--mute:#afc7c0;--brand:#82e2c2;--soft:#25403d;--line:#37504b;--me:#48bb9f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1080px,92%);margin:auto}
+header,header b,header span,nav,.hero,.split,.field label,.box,.key,.actions,.steps,.row>div:first-child,#axis,.ftop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{min-height:76px;border-bottom:1px solid var(--line)}
+header b{font-size:21px;letter-spacing:-.8px}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,summary{cursor:pointer;font-weight:600}
+button{border:0;border-radius:9px;background:transparent;font-size:14px;padding:10px 14px;color:var(--brand)}
+button:hover,nav [aria-pressed=true],#save,.box{background:var(--soft)}
+button:hover{box-shadow:inset 0 0 0 1px var(--brand)}
+nav button{color:var(--mute)}
+nav [aria-pressed=true]{color:var(--brand)}
+#theme{font-size:23px;line-height:1}
+#saved,.chips [aria-pressed=true]{background:#076955;color:white}
+.hero{padding:19px 0}
+.art{width:212px;margin-right:4%}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,3.5vw,42px);letter-spacing:-1.7px;line-height:1.2}
+h2{font-size:20px;letter-spacing:-.6px}
+p,.mute,footer,#pick,#axis{color:var(--mute);font-size:13px}
+#intro{font-size:16px;margin-top:6px}
+.grid{display:grid;grid-template-columns: .87fr 1.13fr;gap:22px;align-items:start}
+.grid>*,.key span{min-width:0}
+.card,dialog,.steps button{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 5px 14px #123d3206;color:var(--ink)}
+dialog::backdrop{background:#061f1e66}
+.chips{display:flex;padding:5px;border-radius:12px;background:var(--bg);margin:18px 0}
+.chips button,.actions button,.steps button{flex:1}
+label{display:block;font-weight:600;margin:21px 0 8px}
+input,select{background:var(--bg);border:1px solid var(--line);width:100%;padding:10px;border-radius:8px}
+.box{border-radius:8px;padding:8px 11px;color:var(--brand);gap:4px}
+.box input{appearance:textfield;background:none;border:none;text-align:right;width:58px;padding:0;font-size:17px}
+#p{width:106px}
+#pRange{margin-bottom:0}
+input::-webkit-inner-spin-button{appearance:none}
+input[type=range]{appearance:none;display:block;height:6px;margin:18px 0 30px;border:none;padding:0;cursor:pointer;background:linear-gradient(to right,var(--me) var(--fill),var(--line) var(--fill))}
+input::-webkit-slider-thumb{appearance:none;border-radius:50%;width:19px;height:19px;background:var(--me);border:3px solid white;box-shadow:0 1px 5px #11393350}
+details{border-top:1px solid var(--line);padding:15px 0 0;margin-top:16px}
+summary{color:var(--brand);font-size:14px}
+.big{font-size:clamp(32px,4vw,46px);letter-spacing:-1.8px;color:var(--brand);font-weight:bold;overflow-wrap:anywhere;line-height:1.25}
+#plan{border-top:4px solid var(--me);padding-top:19px}
+.key{justify-content:start;gap:14%;margin:20px 0 14px;color:var(--mute);font-size:13px}
+.key b{display:block;color:var(--ink);font-size:19px;overflow-wrap:anywhere}
+i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.me{background:var(--me)}.gain{background:var(--gain)}
+#chart{display:flex;gap:2%;height:150px;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 25%)}
+#chart div{flex:1;display:flex;flex-direction:column-reverse;cursor:pointer;max-width:50px}
+#chart div:hover{opacity:.75}
+#chart span:last-child{border-radius:5px 5px 0 0}
+#axis,#pick{font-size:12px;margin-top:4px}
+.actions,.steps,.card p,details p,.ftop{margin-top:14px}
+.actions button{border:1px solid var(--line);padding:9px 3px}
+.sec,footer{margin:36px 0}
+.steps button{font-size:15px;text-align:left;padding:20px;color:var(--brand)}
+.x{overflow:auto}table{width:100%;text-align:right}td,th{padding:6px}
+.bar{display:flex;height:12px;border-radius:5px;overflow:hidden;margin:6px 0 19px}
+.row,#co,#need,#tools .big{margin-top:16px}
+#tools{max-width:680px;margin:auto}
+#error{color:#da5032}
+@media(max-width:850px){
+header{flex-wrap:wrap;padding:12px 0}nav{order:3;width:100%;gap:0}nav button{padding:10px 6px}
+.grid{grid-template-columns:100%}.art{width:25%;margin:0}.steps{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+.art{display:none}header b{font-size:17px;gap:5px}header span{gap:2px}#theme,#saved{padding:9px}#install{position:absolute;top:calc(100% + 10px);right:0;background:var(--card)}header{position:relative}
+.card{padding:18px}.key{gap:8%}.key b{font-size:16px}#intro{font-size:14px}.steps button{padding:14px}.actions button,nav button{font-size:13px}.box input{width:42px}#p{width:82px}.field label{font-size:14px}
+}
+@media print{header,button,.sec,footer,.art,#pick,input[type=range],summary{display:none!important}.grid{display:block}.card{break-inside:avoid}*{print-color-adjust:exact}body{background:white}#adv::details-content{content-visibility:visible}.chips button[aria-pressed=true]{display:block}}
+#quick{display:flex;gap:6px;margin-top:19px}#quick button{flex:1;border:1px solid var(--line);font-size:13px;padding:7px 1px}#quick button:before{content:'₹'}#p{order:1}.box:has(#p){justify-content:space-between}
+@media print{#quick{display:none}}
+a{color:var(--brand);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:14px}
+.directory a{padding:17px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+.directory a:hover{border-color:var(--brand)}
+#results div{padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+#results b{display:block;font-size:21px;color:var(--ink);overflow-wrap:anywhere}
+#results div:first-child b{font-size:36px;color:var(--brand)}
+#inputs label:first-child{margin-top:0}#inputs input{margin-top:6px}
+.flow{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:end;border-bottom:1px solid var(--line);padding:10px 0}
+.flow label{min-width:0;margin:0}.flow button{padding:10px 3px}
+#inputs button,#history{margin-top:14px}#history button{overflow-wrap:anywhere}
+progress{width:100%;accent-color:var(--me)}
+@media(max-width:960px){header{flex-wrap:wrap}header span{flex-wrap:wrap}}
+@media(max-width:560px){.flow{grid-template-columns:1fr 1fr}.flow button{grid-column:2}header span{gap:2px}header b{font-size:16px}nav button{padding:8px 4px}header #install{position:static}.wrap{width:94%}}
+@media print{.directory{display:none}body[data-tool] input{display:block}}
+.jump{display:inline-block;margin-top:8px;font-size:14px}#directory{scroll-margin-top:60px}#history .split{flex-wrap:wrap}#results{overflow-wrap:anywhere}
+
+/* Responsive refinements for both languages */
+@media screen {
+  .grid {grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr)}
+  .key span,.row b,#list button,#projection {overflow-wrap:anywhere}
+  .box {flex-shrink:0}
+  #list .split,.row>div:first-child {flex-wrap:wrap}
+  dialog {max-width:min(94vw,640px);max-height:88dvh;overflow:auto}
+  .flow {grid-template-columns:minmax(144px,1fr) minmax(92px,1fr) auto}
+}
+@media screen and (max-width:1050px){
+  header:has(nav) {flex-wrap:wrap;padding:10px 0;gap:6px}
+  nav {order:3;width:100%;gap:2px}
+  nav button {flex:1 1 auto;min-height:42px}
+  .card {padding:20px}
+  .grid {gap:16px}
+}
+@media screen and (max-width:850px){
+  .grid {grid-template-columns:minmax(0,1fr)}
+  .hero {padding:15px 0}
+  input,select {font-size:16px}
+  input[type=range] {height:34px;margin:3px 0 8px;background-size:100% 6px;background-position:center;background-repeat:no-repeat}
+  input[type=range]::-webkit-slider-thumb {height:22px;width:22px}
+  #quick {margin-top:5px}
+  #quick button,.actions button,.chips button,#inputs button,#saved,#theme,#save {min-height:42px}
+  .field label {margin:14px 0 0}
+  .split {flex-wrap:wrap}
+  .directory {gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .directory a {padding:13px;overflow-wrap:anywhere}
+  #chart {gap:1%}
+}
+@media screen and (max-width:560px){
+  .card,dialog {padding:15px;border-radius:16px}
+  header span {gap:4px}
+  header span a {padding:9px 2px}
+  .hero h1 {letter-spacing:-1px}
+  .actions {gap:5px}
+  .flow {grid-template-columns:minmax(144px,1.2fr) minmax(0,1fr)}
+  .flow button {grid-column:2;justify-self:end}
+  .flow input {padding:8px 4px}
+  .big,#results div:first-child b {font-size:clamp(27px,8vw,34px)}
+  .sec,footer {margin:24px 0}
+  #plan .split {gap:6px}
+  #save {padding:8px}
+  #projection {flex:1;min-width:120px}
+  .key {gap:10px;align-items:flex-start}
+  .key span {flex:1}
+}
+@media screen and (max-width:389px){
+  header:has(nav) span {width:100%;justify-content:flex-end}
+  header span a {margin-right:auto}
+  .directory a {font-size:14px;padding:11px}
+  #quick {gap:3px}
+  #quick button {font-size:12px}
+  .box {padding:8px}
+}
+</style><link rel="stylesheet" href="style.css"></head>
+<body data-tool="fire"><div class="wrap"><header><a href="hi-index.html"><b><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#086853"/><path fill="#d4f591" d="M17 21Q6 21 6 11Q17 11 17 21M18 17Q18 5 30 6Q29 18 18 17"/><path d="M18 28Q16 18 24 12" stroke="#d4f591" stroke-width="2" fill="none"/></svg>Paisa Paudha</b></a><a href="fire.html">English</a></header>
+<div class="hero"><div><h1>जल्दी सेवानिवृत्ति</h1><p id="intro">आर्थिक स्वतंत्रता के लिए आवश्यक बचत का अनुमान लगाएँ।</p></div></div>
+<main class="grid"><form id="inputs" class="card" onsubmit="return false"></form><section class="card"><div id="results" aria-live="polite"></div><p>महँगाई के बाद सालाना खर्च को निकासी दर से भाग दिया जाता है। महीने के अंत में निवेश और मासिक चक्रवृद्धि। निकासी दर केवल अनुमान है।</p><div id="history"></div><button onclick="window.print()">प्रिंट / PDF</button></section></main>
+<section class="sec"><h2>योजना के साधन</h2><div class="directory"><a href="hi-xirr.html">XIRR कैलकुलेटर ↗</a><a href="hi-fire.html">जल्दी सेवानिवृत्ति ↗</a><a href="hi-nps.html">NPS पेंशन कैलकुलेटर ↗</a><a href="hi-epf.html">EPF कैलकुलेटर ↗</a><a href="hi-income-tax.html">आयकर कैलकुलेटर ↗</a><a href="hi-loan-prepayment.html">ऋण पूर्व भुगतान ↗</a><a href="hi-goals.html">लक्ष्य की प्रगति ↗</a></div></section><footer>केवल अनुमान। निर्णय से पहले मान्यताओं की जाँच करें।</footer></div>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script><script src="finance.js"></script><script src="planners.js"></script></body></html>
