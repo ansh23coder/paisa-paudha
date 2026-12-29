@@ -144,8 +144,230 @@ progress{width:100%;accent-color:var(--me)}
   .box {padding:8px}
 }
 </style><link rel="stylesheet" href="style.css"></head>
-<body data-tool="xirr"><div class="wrap"><header><a href="hi-index.html"><b><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#086853"/><path fill="#d4f591" d="M17 21Q6 21 6 11Q17 11 17 21M18 17Q18 5 30 6Q29 18 18 17"/><path d="M18 28Q16 18 24 12" stroke="#d4f591" stroke-width="2" fill="none"/></svg>Paisa Paudha</b></a><a href="xirr.html">English</a></header>
+<body data-tool="xirr"><div class="wrap"><header><a class="site-brand" href="hi-index.html">
+        <b
+          ><svg width="34" height="34" viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="11" fill="#086853" />
+            <path
+              fill="#d4f591"
+              d="M17 21Q6 21 6 11Q17 11 17 21M18 17Q18 5 30 6Q29 18 18 17"
+            />
+            <path
+              d="M18 28Q16 18 24 12"
+              stroke="#d4f591"
+              stroke-width="2"
+              fill="none"
+            /></svg
+          >Paisa Paudha</b
+        >
+        <nav>
+          <button data-v="plan">Invest</button
+          ><button data-v="goal">Goals</button
+          ><button data-v="compare">Compare</button
+          ><button data-v="tools">Calculators</button>
+        </nav>
+        <span
+          ><button id="install" hidden>Install app</button
+          ><button id="theme"></button
+          ><button id="saved">Saved plans</button></span
+        >
+      </header>
+      <dialog id="library">
+        <button style="float: right" onclick="this.parentNode.close()">
+          Close
+        </button>
+        <h2>Saved plans</h2>
+        <p>Stored only in this browser on this device.</p>
+        <div id="list"></div>
+      </dialog>
+      <div class="hero">
+        <div>
+          <h1 id="headline"></h1>
+          <p id="intro"></p>
+        </div>
+        <svg class="art" viewBox="0 0 240 110" aria-hidden="true">
+          <ellipse cx="118" cy="99" rx="111" ry="6" fill="#cde4db" />
+          <path fill="#d4ebdd" d="M20 95Q-8 42 52 52T130 23T220 95Z" />
+          <path
+            fill="#198769"
+            d="M110 70Q63 71 60 32Q103 30 110 70M110 55Q111 9 164 9Q158 54 110 55"
+          />
+          <path
+            d="M110 87Q104 48 145 24M110 76Q98 53 74 43"
+            fill="none"
+            stroke="#074f40"
+            stroke-width="3"
+          />
+          <g fill="#ffc45a" stroke="#bc7418" stroke-width="1.4">
+            <rect x="79" y="88" width="62" height="10" rx="5" />
+            <rect x="75" y="79" width="62" height="10" rx="5" />
+            <rect x="81" y="70" width="62" height="10" rx="5" />
+            <circle cx="165" cy="75" r="24" />
+            <circle cx="165" cy="75" r="19" fill="#ffdb83" />
+          </g>
+          <text x="157" y="84" font-size="25" fill="#935317">₹</text>
+          <path
+            fill="#eba532"
+            d="M43 30l3 9 8 3-8 3-3 9-3-9-8-3 8-3zM190 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"
+          />
+        </svg>
+      </div>
+
+      <main class="grid" id="main">
+        <div class="card">
+          <div class="split">
+            <h2>Plan details</h2>
+            <button id="reset">↺ Reset</button>
+          </div>
+          <div id="inPlan">
+            <div class="chips">
+              <button id="sip" aria-pressed="true">Monthly SIP</button
+              ><button id="lump" aria-pressed="false">Lump sum</button>
+            </div>
+            <div class="field">
+              <label
+                >Investment amount<span class="box"
+                  ><input type="number" id="p" value="5000" min="0" />₹</span
+                ></label
+              ><input
+                aria-label="Investment amount slider"
+                type="range"
+                id="pRange"
+                min="0"
+                max="100000"
+                step="500"
+              /><span id="ph" hidden></span>
+            </div>
+            <div id="quick">
+              <button>1000</button><button>5000</button><button>10000</button
+              ><button>25000</button>
+            </div>
+          </div>
+          <label id="inGoal"
+            >Money you want (₹)<input
+              type="number"
+              id="t"
+              value="1000000"
+              min="0" /><span class="words" id="th"></span
+          ></label>
+          <div class="field">
+            <label
+              >Time horizon<span class="box"
+                ><input
+                  type="number"
+                  id="y"
+                  min="1"
+                  max="40"
+                  step="1"
+                  value="10"
+                />yr</span
+              ></label
+            ><input
+              aria-label="Time horizon slider"
+              type="range"
+              id="yRange"
+              min="1"
+              max="40"
+              step="1"
+            /><span id="yh" hidden></span>
+          </div>
+          <div class="field">
+            <label
+              >Expected annual return<span class="box"
+                ><input
+                  type="number"
+                  id="r"
+                  min="0"
+                  max="20"
+                  step="0.5"
+                  value="12"
+                />%</span
+              ></label
+            ><input
+              aria-label="Expected annual return slider"
+              type="range"
+              id="rRange"
+              min="0"
+              max="20"
+              step="0.5"
+            /><span id="rh" hidden></span>
+          </div>
+          <details id="adv">
+            <summary>Annual increase &amp; inflation</summary>
+            <label
+              >Raise monthly amount every year (%)<input
+                type="number"
+                id="st"
+                value="0"
+                min="0"
+                max="50" /></label
+            ><label
+              >Annual inflation (%)<input
+                type="number"
+                id="inf"
+                value="6"
+                min="0"
+                max="30"
+            /></label>
+          </details>
+          <div id="error" role="alert"></div>
+        </div>
+        <div>
+          <div class="card" id="plan">
+            <div class="split">
+              <strong id="projection"></strong
+              ><button id="save">＋ Save plan</button>
+            </div>
+            <div class="big" id="total" aria-live="polite"></div>
+            <span hidden id="tw"></span>
+            <div class="mute" id="real"></div>
+
+            <div class="key">
+              <span><i class="me"></i>Invested amount <b id="put"></b></a><nav aria-label="Main navigation"><a class="site-nav-link" href="hi-index.html#plan">निवेश</a><a class="site-nav-link" href="hi-index.html#goal">लक्ष्य</a><a class="site-nav-link" href="hi-index.html#compare">तुलना</a><a class="site-nav-link" href="hi-index.html#tools" aria-current="page">कैलकुलेटर</a></nav><span class="site-actions"><a href="xirr.html" lang="en">English</a><button type="button" id="theme" aria-label="Toggle color theme"></button><a href="hi-index.html#saved">सहेजी योजनाएँ</a></span></header>
 <div class="hero"><div><h1>XIRR कैलकुलेटर</h1><p id="intro">अलग तारीखों के निवेश का वार्षिक रिटर्न जानें।</p></div></div>
 <main class="grid"><form id="inputs" class="card" onsubmit="return false"></form><section class="card"><div id="results" aria-live="polite"></div><p>निवेश ऋणात्मक और निकासी या अंतिम मूल्य धनात्मक रखें। वास्तविक दिन / 365 का उपयोग होता है। केवल एक बार चिह्न बदलें।</p><div id="history"></div><button onclick="window.print()">प्रिंट / PDF</button></section></main>
-<section class="sec"><h2>योजना के साधन</h2><div class="directory"><a href="hi-xirr.html">XIRR कैलकुलेटर ↗</a><a href="hi-fire.html">जल्दी सेवानिवृत्ति ↗</a><a href="hi-nps.html">NPS पेंशन कैलकुलेटर ↗</a><a href="hi-epf.html">EPF कैलकुलेटर ↗</a><a href="hi-income-tax.html">आयकर कैलकुलेटर ↗</a><a href="hi-loan-prepayment.html">ऋण पूर्व भुगतान ↗</a><a href="hi-goals.html">लक्ष्य की प्रगति ↗</a></div></section><footer>केवल अनुमान। निर्णय से पहले मान्यताओं की जाँच करें।</footer></div>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script><script src="finance.js"></script><script src="planners.js"></script></body></html>
+<section class="sec"><h2>योजना के साधन</h2><div class="directory"><a href="hi-xirr.html">XIRR कैलकुलेटर ↗</a><a href="hi-fire.html">जल्दी सेवानिवृत्ति ↗</a><a href="hi-nps.html">NPS पेंशन कैलकुलेटर ↗</a><a href="hi-epf.html">EPF कैलकुलेटर ↗</a><a href="hi-income-tax.html">आयकर कैलकुलेटर ↗</a><a href="hi-loan-prepayment.html">ऋण पूर्व भुगतान ↗</a><a href="hi-goals.html">लक्ष्य की प्रगति ↗</a></div></section><footer>
+        <div class="ftop">
+          <div>
+            <strong>🌱 Paisa Paudha</strong><br /><small
+              >Free estimates to help you plan.</small
+            >
+          </div>
+          <div class="footer-links"><a href="https://github.com/ansh23coder/paisa-paudha/issues" target="_blank" rel="noopener noreferrer">Report an issue</a><a href="https://github.com/ansh23coder/paisa-paudha" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        </div>
+        <div class="flegal">
+          <details>
+            <summary>How we calculate</summary>
+            <p>
+              SIP instalments are added at the start of each month and grow at
+              the yearly rate ÷ 12. One-time amounts compound yearly. FD and RD
+              use quarterly compounding with fractional quarters for monthly
+              deposits. PPF and Sukanya assume opening-year deposits at the
+              beginning of each contribution year and constant rates. SWP
+              withdrawals occur before monthly growth.
+            </p>
+          </details>
+          <details>
+            <summary>Privacy</summary>
+            <p>
+              Calculations run in your browser. Your numbers are not sent to us.
+              Your saved plans and theme choice are saved on your device. A
+              shared link contains your amount, duration, return, inflation and
+              annual increase. The hosting provider may keep standard visit
+              logs.
+            </p>
+          </details>
+          <details>
+            <summary>Disclaimer</summary>
+            <p>
+              Estimates only, not investment advice. Returns are not guaranteed
+              and you can lose money. Tax and fees are not included.
+            </p>
+          </details>
+        </div>
+        <small
+          >All rates are illustrative. Verify current terms before investing.
+          Please don’t post personal or financial details in an issue.</small
+        >
+      </footer></div>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch{}</script><script>(()=>{const b=document.getElementById('theme');if(!b)return;const paint=()=>{const dark=document.documentElement.dataset.theme==='dark';b.textContent=dark?'☀':'☾';b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label')};paint();b.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch{}paint()})})();</script><script src="finance.js"></script><script src="planners.js"></script></body></html>
