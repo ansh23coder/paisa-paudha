@@ -58,6 +58,31 @@ for file in base.glob('*.html'):
  s=s.replace('<head>',f'<head><link rel="alternate" hreflang="en" href="{file.name.removeprefix("hi-")}"><link rel="alternate" hreflang="hi" href="hi-{file.name.removeprefix("hi-")}">')
  file.write_text(s)
 
+
+# Share navigation, footer and theme controls across all generated calculator pages.
+shared_footer='<footer>'+home.split('<footer>',1)[1].split('</footer>',1)[0].replace(
+ '<div id="links"></div>',
+ '<div class="footer-links"><a href="https://github.com/ansh23coder/paisa-paudha/issues" target="_blank" rel="noopener noreferrer">Report an issue</a><a href="https://github.com/ansh23coder/paisa-paudha" target="_blank" rel="noopener noreferrer">GitHub</a></div>'
+)+'</footer>'
+shared_theme_script="<script>(()=>{const b=document.getElementById('theme');if(!b)return;const paint=()=>{const dark=document.documentElement.dataset.theme==='dark';b.textContent=dark?'☀':'☾';b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label')};paint();b.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('theme',next)}catch{}paint()})})();</script>"
+saved_link_script="<script>if(location.hash==='#saved')document.getElementById('saved')?.click();</script>"
+for locale in [0,1]:
+ pre=['','hi-'][locale];other=['hi-',''][locale]
+ labels=[['Invest','Goals','Compare','Calculators'],['निवेश','लक्ष्य','तुलना','कैलकुलेटर']][locale]
+ links=''.join(f'<a class="site-nav-link" href="{pre}index.html#{section}"'+(' aria-current="page"' if section=='tools' else '')+f'>{label}</a>' for section,label in zip(['plan','goal','compare','tools'],labels))
+ for slug,*_ in pages:
+  path=base/f'{pre}{slug}.html'
+  html=path.read_text(encoding='utf-8')
+  shared_header=f'<header><a class="site-brand" href="{pre}index.html">{logo}</a><nav aria-label="Main navigation">{links}</nav><span class="site-actions"><a href="{other}{slug}.html" lang="{["hi","en"][locale]}">{["हिन्दी","English"][locale]}</a><button type="button" id="theme" aria-label="Toggle color theme"></button><a href="{pre}index.html#saved">{["Saved plans","सहेजी योजनाएँ"][locale]}</a></span></header>'
+  html=re.sub(r'<header>.*?</header>',lambda _:shared_header,html,count=1,flags=re.S)
+  html=re.sub(r'<footer>.*?</footer>',lambda _:shared_footer,html,count=1,flags=re.S)
+  html=html.replace('<script src="finance.js"></script>',shared_theme_script+'<script src="finance.js"></script>')
+  path.write_text(html,encoding='utf-8')
+for name in ['index.html','hi-index.html']:
+ path=base/name
+ html=path.read_text(encoding='utf-8').replace('</body>',saved_link_script+'</body>')
+ path.write_text(html,encoding='utf-8')
+
 # Embedded copy keeps the initial layout intact even if the stylesheet is unavailable.
 css=(base/'style.css').read_text(encoding='utf-8')
 link='<link rel="stylesheet" href="style.css">'
