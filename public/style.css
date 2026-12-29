@@ -143,3 +143,14 @@ progress{width:100%;accent-color:var(--me)}
   #quick button {font-size:12px}
   .box {padding:8px}
 }
+
+/* Common site navigation for all standalone calculator pages */
+header .site-brand{display:inline-flex;align-items:center;min-width:0;color:var(--ink);text-decoration:none}
+header .site-brand:hover{text-decoration:none}
+nav .site-nav-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;border-radius:9px;color:var(--mute);font-size:14px;font-weight:600;text-decoration:none}
+nav .site-nav-link:hover,nav .site-nav-link[aria-current="page"]{background:var(--soft);color:var(--brand);text-decoration:none}
+.site-actions>a{white-space:nowrap;font-size:14px}
+.site-actions #theme{min-width:44px;min-height:44px}
+.footer-links{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:1050px){nav .site-nav-link{flex:1 1 auto;padding:9px 6px}}
+@media(max-width:560px){nav .site-nav-link{font-size:13px;padding:8px 4px}.site-actions{gap:8px}}
