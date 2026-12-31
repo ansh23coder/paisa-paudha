@@ -17,6 +17,28 @@ let drafts=safeObject(get('pp-v23-session',{},true)),activeId=null,cfg=null,stat
 let plans=array(get('pp-plans-v23',null)??array(get('pp-plans',[])).filter(p=>Array.isArray(p?.values)&&p.values.length>=5).map(p=>({id:'index',values:Object.fromEntries(['p','y','r','st','inf'].map((k,i)=>[k,p.values[i]])),mode:p.mode,total:p.total})));
 let goals=array(get('pp-goals',[])).filter(g=>g&&typeof g.title==='string'&&Number.isFinite(+g.t)&&+g.t>0&&Number.isFinite(+g.b)&&+g.b>=0);
 let form,output,status,saveBtn,exportBtn,shareBtn,modeBtns,goalBox;
+// Presentation only. Icons inherit the active theme and leave accessible labels intact.
+const paths={
+ moon:'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z',
+ sun:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0 M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+ saved:'M5 4Q5 3 6 3H18Q19 3 19 4V21L12 16 5 21Z',
+ reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+ export:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+ share:'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
+ print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6Z',
+ search:'M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0M15 15l6 6'
+};
+function icon(el,key){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ const path=document.createElementNS(svg.namespaceURI,'path');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+ path.setAttribute('d',paths[key]);svg.append(path);el.prepend(svg);
+}
+function themeUI(){
+ $('theme').replaceChildren();icon($('theme'),document.documentElement.dataset.theme==='dark'?'sun':'moon');
+ document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+}
+themeUI();icon($('saved'),'saved');icon(document.querySelector('.search-label'),'search');
 function defaults(id){
  const ans=Object.fromEntries(byId[id].fields.map(f=>[f.key,String(f.value)]));
  ans.mode='sip';
@@ -67,12 +89,14 @@ function buildInput(f){
  const shell=node('div','input-shell'),inp=node('input');
  inp.id='field-'+f.key;inp.type='number';inp.inputMode=f.step===1?'numeric':'decimal';inp.required=true;
  inp.min=f.min;inp.max=f.max;inp.step=f.step;inp.value=state[f.key];
- shell.append(inp);if(f.unit)shell.append(node('span','unit',f.unit));
+ shell.append(inp);if(f.unit)shell.append(node('span',f.unit==='₹'?'unit currency':'unit',f.unit));
  wrap.append(label,shell);
  if(['index','compare'].includes(activeId)&&['p','y','r'].includes(f.key)){
   const slider=node('input');slider.type='range';slider.min=f.min;slider.max=f.key==='p'?Math.max(100000,Number(state.p)||0):f.max;slider.step=f.key==='p'?'100':f.key==='r'?'0.5':'1';slider.value=inp.value;slider.setAttribute('aria-label',f.label[lang]);
+  const paint=()=>slider.style.setProperty('--position',100*(slider.value-slider.min)/(slider.max-slider.min)+'%');
+  paint();
   slider.oninput=()=>{inp.value=slider.value;inp.dispatchEvent(new Event('input',{bubbles:true}))};
-  inp.addEventListener('input',()=>{if(f.key==='p')slider.max=Math.max(100000,Number(inp.value)||0);slider.value=inp.value});
+  inp.addEventListener('input',()=>{if(f.key==='p')slider.max=Math.max(100000,Number(inp.value)||0);slider.value=inp.value;paint()});
   wrap.append(slider);
   if(f.key==='p'){const quick=node('div','quick-amounts');for(const amount of [1000,5000,10000,25000])quick.append(button(fmt(amount),()=>{inp.value=String(amount);inp.dispatchEvent(new Event('input',{bubbles:true}))}));wrap.append(quick)}
  }
@@ -84,7 +108,7 @@ function render(){
  const view=$('view');view.replaceChildren();
  view.append(node('p','eyebrow',CATALOG.groups[cfg.group][lang]),node('h1','',cfg.title[lang]),node('p','intro',cfg.desc[lang]));
  const grid=node('div','calculator-grid'),left=node('section','card inputs-card'),right=node('section','card result-card');
- const head=node('div','section-head');head.append(node('h2','',T('Your inputs|आपके इनपुट')),button('Reset|रीसेट',()=>{state=defaults(activeId);goalIndex=-1;render();persistDraft()}));left.append(head);
+ const head=node('div','section-head');head.append(node('h2','',T('Your inputs|आपके इनपुट')),button('Reset|रीसेट',()=>{state=defaults(activeId);goalIndex=-1;render();persistDraft()}));icon(head.lastChild,'reset');left.append(head);
  form=node('form','calculator-form');form.noValidate=true;form.onsubmit=e=>e.preventDefault();
  modeBtns=[];
  if(['index','compare'].includes(activeId)){
@@ -103,9 +127,9 @@ function render(){
  for(const f of cfg.fields)form.append(buildInput(f));
  if(activeId==='goals'){const actions=node('div','actions');actions.append(button('Save / update goal|लक्ष्य सहेजें',saveGoal,'primary'),button('+ New goal|+ नया लक्ष्य',()=>{goalIndex=-1;state=defaults('goals');state.name='';state.b='0';render();$('goal-name').focus()}));form.append(actions);goalBox=node('div','goal-list');left.append(form,goalBox);renderGoals()}else left.append(form);
  const error=node('p','error');error.id='error';error.setAttribute('role','alert');left.append(error);
- const rh=node('div','section-head');rh.append(node('h2','',T('Your results|आपके परिणाम')));if(activeId!=='goals'){saveBtn=button('Save plan|योजना सहेजें',savePlan,'secondary');rh.append(saveBtn)}else saveBtn=null;right.append(rh);
+ const rh=node('div','section-head');rh.append(node('h2','',T('Your results|आपके परिणाम')));if(activeId!=='goals'){saveBtn=button('Save plan|योजना सहेजें',savePlan,'primary');icon(saveBtn,'saved');rh.append(saveBtn)}else saveBtn=null;right.append(rh);
  output=node('div','result-body');output.id='results';output.setAttribute('aria-live','polite');right.append(output);
- const actions=node('div','actions');exportBtn=button('Export CSV|CSV लें',exportCsv);shareBtn=button('Share link|लिंक साझा करें',share);actions.append(exportBtn,shareBtn,button('Print / PDF|प्रिंट / PDF',()=>window.print()));right.append(actions);
+ const actions=node('div','actions');exportBtn=button('Export CSV|CSV लें',exportCsv);shareBtn=button('Share link|लिंक साझा करें',share);actions.append(exportBtn,shareBtn,button('Print / PDF|प्रिंट / PDF',()=>window.print()));icon(exportBtn,'export');icon(shareBtn,'share');icon(actions.lastChild,'print');right.append(actions);
  status=node('p','status');status.setAttribute('role','status');right.append(status);
  grid.append(left,right);view.append(grid);
  const note=node('section','model-note');note.append(node('h2','',T('Calculation assumptions|गणना की मान्यताएँ')),node('p','',cfg.note[lang]),node('p','',T('Estimates only. Actual returns and obligations may differ.','केवल अनुमान। वास्तविक रिटर्न और देनदारी अलग हो सकते हैं।')));
@@ -136,7 +160,7 @@ function update(){
  for(const b of [saveBtn,exportBtn,shareBtn])if(b)b.disabled=!lastResult;
 }
 function renderResult(res){
- const main=res.metrics[0];const hero=node('div','primary-result');hero.append(node('span','metric-label',T(main.label)),node('strong','value',fmt(main.value,main.kind)));output.append(hero);
+ const main=res.metrics[0];const hero=node('div','primary-result');hero.append(node('span','metric-label',T(main.label)),node('strong','value',fmt(main.value,main.kind)));hero.style.setProperty('--digits',fmt(main.value,main.kind).length);output.append(hero);
  const list=node('div','metrics');for(const x of res.metrics.slice(1)){const item=node('div','metric');item.append(node('span','metric-label',T(x.label)),node('strong','',fmt(x.value,x.kind)));list.append(item)}output.append(list);
  if(res.visual)renderChart(res.visual);
  if(res.table){const details=node('details','table-details'),summary=node('summary','',T('Detailed table|विस्तृत तालिका')),scroll=node('div','table-scroll'),table=node('table');const thead=node('thead'),tr=node('tr');for(const h of res.table.headers){const th=node('th','',T(h));th.scope='col';tr.append(th)}thead.append(tr);table.append(thead);const tbody=node('tbody');for(const row of res.table.rows){const tr=node('tr');row.forEach((x,i)=>tr.append(node('td','',fmt(x,res.table.kinds[i]))));tbody.append(tr)}table.append(tbody);scroll.append(table);details.append(summary,scroll);output.append(details)}
@@ -144,12 +168,29 @@ function renderResult(res){
 function renderChart(v){
  const sec=node('section','visual');sec.append(node('h3','',T(v.label)));
  const max=Math.max(0,...v.rows.map(x=>x.value))||1;
- if(v.stacked||v.rows.length>8){
+ if(v.stacked||activeId==='swp'||v.rows.length>8){
+  sec.classList.toggle('stacked',!!v.stacked);
   if(v.stacked){const legend=node('div','legend');legend.append(node('span','base-key',T('Deposits|जमा')),node('span','gain-key',T('Growth|वृद्धि')));sec.append(legend)}
   const chart=node('div','column-chart'),plot=node('div','plot'),tip=node('p','chart-tip',T('Select a bar to view its value.','मूल्य देखने के लिए बार चुनें।'));plot.setAttribute('aria-label',T(v.label));
-  for(const row of v.rows){const label=T(row.label)+': '+fmt(row.value)+(v.stacked?' · '+T('Deposits|जमा')+' '+fmt(row.base):'');const b=button('',()=>{tip.textContent=label},'column');b.setAttribute('aria-label',label);b.title=label;
+  const period=activeId==='rd'?T('Month|माह'):T('Year|वर्ष');
+  chart.style.setProperty('--count',v.rows.length);
+  for(const row of v.rows){
+   const label=period+' '+T(row.label)+': '+fmt(row.value)+(v.stacked?' · '+T('Deposits|जमा')+' '+fmt(row.base)+' · '+T('Growth|वृद्धि')+' '+fmt(row.value-row.base):'');
+   const show=()=>{tip.textContent=label};
+   const b=button('',show,'column');b.onfocus=show;b.onmouseenter=show;b.setAttribute('aria-label',label);b.title=label;
    const total=Math.max(0,row.value),base=v.stacked?Math.min(total,Math.max(0,row.base)):total;const bottom=node('span','bar-base'),top=node('span','bar-gain');bottom.style.height=(base/max*100)+'%';top.style.height=((total-base)/max*100)+'%';b.append(bottom,top);plot.append(b)}
-  const axis=node('div','axis');axis.append(node('span','',T(v.rows[0].label)),node('span','',T(v.rows.at(-1).label)));chart.append(plot,axis,tip);sec.append(chart)
+  const axis=node('div','axis');
+  const middle=Math.floor((v.rows.length-1)/2);
+  const ticks=v.rows.length===1?[0]:v.rows.length<5?[0,v.rows.length-1]:[0,middle,v.rows.length-1];
+  for(const index of ticks){
+   const tick=node('span','',T(v.rows[index].label));
+   tick.style.gridColumn=String(index+1);axis.append(tick);
+  }
+  const scale=node('div','scale');
+  const compact=new Intl.NumberFormat('en-IN',{notation:'compact',maximumFractionDigits:1});
+  for(const fraction of [1,.5,0])scale.append(node('span','','₹'+compact.format(fraction*max)));
+  if(max===1&&v.rows.every(row=>!row.value))scale.hidden=true;
+  chart.append(scale,plot,axis,tip);sec.append(chart)
  }else{
   for(const row of v.rows){const line=node('div','bar-row'),label=node('div','bar-label');label.append(node('span','',T(row.label)),node('strong','',fmt(row.value,v.kind||'money')));const track=node('div','bar-track'),fill=node('div','bar-fill');fill.style.width=Math.max(0,row.value/max*100)+'%';track.append(fill);line.append(label,track);sec.append(line)}
  }
@@ -192,7 +233,7 @@ document.addEventListener('click',e=>{
 window.addEventListener('popstate',()=>{persistDraft();open(identify())});
 $('language').addEventListener('click',persistDraft);
 $('saved').onclick=()=>{renderLibrary();$('library').showModal()};$('close-library').onclick=()=>$('library').close();
-$('theme').onclick=()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch{}};
+$('theme').onclick=()=>{const root=document.documentElement;root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';themeUI();try{localStorage.setItem('theme',root.dataset.theme)}catch{}};
 $('search').oninput=()=>{const q=$('search').value.trim().toLowerCase();let count=0;for(const sec of $('links').querySelectorAll('section')){let visible=0;for(const a of sec.querySelectorAll('a')){const c=byId[a.dataset.tool],matches=[...c.title,...c.desc,c.id,...CATALOG.groups[c.group]].join(' ').toLowerCase().includes(q);a.hidden=!matches;if(matches)visible++}sec.hidden=!visible;count+=visible}$('no-match').hidden=!!count};
 $('directory-toggle').onclick=()=>{const expanded=$('directory-toggle').getAttribute('aria-expanded')==='true';$('directory-toggle').setAttribute('aria-expanded',String(!expanded));$('directory-content').hidden=expanded};
 const narrow=matchMedia('(max-width: 899px)');
